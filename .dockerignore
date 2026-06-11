@@ -1,0 +1,14 @@
+.git
+.DS_Store
+.env
+.env.*
+auth/
+cookies.txt
+*.cookies
+*.har
+*.log
+.notebooklm-mcp-cli/
+chrome-profile/
+chrome-profiles/
+profiles/
+__pycache__/

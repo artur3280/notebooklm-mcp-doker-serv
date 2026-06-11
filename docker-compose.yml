@@ -1,0 +1,37 @@
+services:
+  notebooklm-mcp:
+    build:
+      context: .
+      args:
+        NOTEBOOKLM_MCP_CLI_REF: ${NOTEBOOKLM_MCP_CLI_REF:-v0.7.3}
+    image: notebooklm-mcp-docker-serv:local
+    ports:
+      - "127.0.0.1:${NOTEBOOKLM_MCP_HOST_PORT:-49689}:8000"
+    environment:
+      NOTEBOOKLM_MCP_TRANSPORT: http
+      NOTEBOOKLM_MCP_HOST: 0.0.0.0
+      NOTEBOOKLM_MCP_PORT: 8000
+      NOTEBOOKLM_HL: ${NOTEBOOKLM_HL:-en}
+    volumes:
+      - notebooklm-auth:/root/.notebooklm-mcp-cli
+
+  notebooklm-auth:
+    build:
+      context: .
+      args:
+        NOTEBOOKLM_MCP_CLI_REF: ${NOTEBOOKLM_MCP_CLI_REF:-v0.7.3}
+    image: notebooklm-mcp-docker-serv:local
+    command: ["/app/docker/auth.sh"]
+    profiles:
+      - auth
+    ports:
+      - "127.0.0.1::7900"
+    environment:
+      NLM_PROFILE: ${NLM_PROFILE:-default}
+      SCREEN_WIDTH: ${SCREEN_WIDTH:-1440}
+      SCREEN_HEIGHT: ${SCREEN_HEIGHT:-1000}
+    volumes:
+      - notebooklm-auth:/root/.notebooklm-mcp-cli
+
+volumes:
+  notebooklm-auth:
